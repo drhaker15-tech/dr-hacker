@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06100d">
+<title>Dr.Hacker | Cyber Mission Simulator</title>
+<style>
+:root{color-scheme:dark;--green:#39ee9d;--panel:#0b1918;--line:#1c5540}
+*{box-sizing:border-box}
+body{margin:0;background:#050b0b;color:#d8f7e8;font-family:system-ui,Tahoma,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:850px;margin:auto;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#123b2b,#050b0b 75%);padding:18px}
+.top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 2px;color:#8dffc3;font-size:13px}
+.brand{text-align:center;margin:55px 0 35px}
+.brand h1{font-size:clamp(34px,8vw,58px);letter-spacing:2px;margin:0;color:var(--green);text-shadow:0 0 18px #2bff9a66}
+.sub{color:#77958a;font-size:12px;letter-spacing:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin:16px 0}
+.btn{background:#0d3024;border:1px solid #28bd7d;color:#8dffc3;padding:13px 17px;border-radius:8px;font-weight:700;width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.app{width:110px;height:110px;margin:auto;border:1px solid var(--green);background:#081d15;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#baffd9;box-shadow:0 0 25px #20c97b55}
+.app span{font-size:38px}
+.center{text-align:center}
+.muted{color:#77958a}
+.small{font-size:12px;line-height:1.9}
+.hidden{display:none!important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:7px;background:#19372b;border-radius:9px;overflow:hidden;margin:12px 0 20px}
+.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.choice{display:block;width:100%;text-align:right;padding:14px;margin:8px 0;border:1px solid #24513e;background:#10221d;color:#d8f7e8;border-radius:8px}
+.choice.selected{border:2px solid var(--green);background:#17432f}
+.timer{font-weight:800;color:#facc15;direction:ltr}
+.footer{text-align:center;color:#35594a;font-size:10px;margin:32px 0 5px}
+@media(min-width:650px){.wrap{margin:20px auto;min-height:calc(100vh - 40px);border:1px solid #173b2d;border-radius:16px}.brand{margin-top:65px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><span>◈ NEXUS LINUX SIM</span><span>Dr.Hacker</span><span id="clock">--:--</span></header>
+
+  <section id="desktop">
+    <div class="brand"><h1>Dr.Hacker</h1><div class="sub">ADVANCED CYBER DESKTOP</div></div>
+    <div class="center">
+      <button class="app" id="openApp" aria-label="فتح تطبيق RAT"><span>⌘</span><b>RAT</b></button>
+      <p style="color:#8dffc3;margin-top:25px">رسالة النظام: اضغط على RAT للبدء</p>
+      <p class="muted small">بيئة محاكاة تعليمية آمنة</p>
+    </div>
+  </section>
+
+  <section id="platform" class="hidden">
+    <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:12px">
+      <div><strong style="font-size:25px;color:var(--green)">Dr.Hacker</strong><div class="muted small">CYBER MISSION PLATFORM</div></div>
+      <span class="small" style="border:1px solid var(--line);padding:6px;border-radius:6px">SIMULATION</span>
+    </div>
+
+    <section id="intro">
+      <div class="center" style="padding-top:35px"><div style="font-size:55px">⌬</div><h2>مرحباً بك أيها الهاكر</h2><p class="muted small">15 مهمة في الأمن السيبراني</p></div>
+      <div class="panel">
+        <b>قواعد المهام</b>
+        <p class="small">أمامك 15 مهمة تعليمية. لكل مهمة وقت محدد. اختر الإجابة الصحيحة واضغط «التالي». الإجابة الخاطئة أو انتهاء الوقت يعني خسارة الجولة. بعد الخسارة تحصل على 3 مهام جديدة لم تلعبها من قبل.</p>
+        <p class="small muted">كل التحديات تدور حول الحماية والتحليل الأمني داخل محاكاة، ولا تنفذ أي اختراق حقيقي.</p>
+      </div>
+      <button class="btn" id="begin">ابدأ المهام ▶</button>
+    </section>
+
+    <section id="play" class="hidden">
+      <div class="row small"><span id="number">المهمة 1 / 15</span><span class="timer" id="timer">00:30</span></div>
+      <div class="bar"><span id="progress"></span></div>
+      <div class="panel">
+        <div id="category" class="small" style="color:var(--green);margin-bottom:10px"></div>
+        <h3 id="question" style="line-height:1.8;margin:0"></h3>
+        <p id="description" class="small muted"></p>
+      </div>
+      <div id="answers"></div>
+      <div class="row" style="margin-top:17px"><span id="hint" class="muted small">اختر إجابة</span><button class="btn" id="next" style="width:auto" disabled>التالي ←</button></div>
+    </section>
+
+    <section id="win" class="hidden center" style="padding-top:40px">
+      <div style="font-size:55px">🏆</div><h2 style="color:var(--green)">اكتملت المهام!</h2>
+      <p id="winText" class="small"></p><div class="panel" id="winReport"></div>
+      <button class="btn" id="nextRound">الجولة التالية ▶</button>
+    </section>
+
+    <section id="lose" class="hidden center" style="padding-top:35px">
+      <div style="font-size:55px;color:#ff7777">✕</div><h2 style="color:#ff7777">انتهت الجولة</h2>
+      <p id="reason" class="small"></p>
+      <div class="panel" style="text-align:right"><b style="color:#facc15">نظام المهام الجديدة</b><p class="small">سيتم تجهيز ثلاث مهام جديدة من المهام التي لم تلعبها بعد.</p><p id="remaining" class="muted small"></p></div>
+      <button class="btn" id="retry">تحميل 3 مهام جديدة ↻</button>
+    </section>
+  </section>
+  <div class="footer">Dr.Hacker © CYBER LAB • EDUCATIONAL SIMULATOR</div>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const missions=[
+['اكتشاف التصيد',35,'وصلتك رسالة تطلب كلمة المرور عبر رابط عاجل. ماذا تفعل؟','حلل الرسالة قبل اتخاذ الإجراء.',['أضغط على الرابط فوراً','أتحقق من عنوان المرسل وأبلغ عن الرسالة','أرسل كلمة المرور'],1],
+['أمان كلمات المرور',30,'وجدت حساباً يستخدم كلمة مرور ضعيفة. ما الأفضل؟','اختر إجراء الحماية.',['استخدام كلمة مرور قوية وفريدة وتفعيل المصادقة الثنائية','مشاركة كلمة المرور','ترك الحساب كما هو'],0],
+['أمان الشبكات',40,'أنت تستخدم شبكة Wi-Fi عامة غير محمية. كيف تحمي بياناتك؟','اختر التصرف الأكثر أماناً.',['تعطيل جدار الحماية','تجنب البيانات الحساسة واستخدام اتصال موثوق','مشاركة الملفات للجميع'],1],
+['تحليل السجلات',45,'سجل النظام يعرض محاولات دخول فاشلة متكررة. ماذا تفعل؟','حلل نشاط النظام.',['أتجاهل السجل','أحذف السجل','أوثق المحاولات وأبلغ مسؤول الأمن'],2],
+['سلامة الملفات',35,'وصلك ملف مجهول المصدر. كيف تتحقق من سلامته؟','لا تشغل ملفات مجهولة.',['أفحصه بأداة حماية دون تشغيله','أشغله فوراً','أرسله للآخرين'],0],
+['الخصوصية',30,'تطبيق يطلب صلاحيات لا يحتاجها. ماذا تختار؟','راجع مبدأ أقل الصلاحيات.',['أوافق على كل شيء','أمنح أقل صلاحيات ضرورية','أعطيه صلاحيات المدير'],1],
+['الاستجابة للحوادث',45,'ظهر تنبيه أمني على جهاز المؤسسة. ما أول تصرف؟','تعامل مع الحادث وفق السياسة.',['أخفي التنبيه','أعزل الجهاز وفق السياسة وأبلغ الفريق','أحذف ملفات النظام'],1],
+['النسخ الاحتياطي',30,'ما أفضل طريقة لتقليل خطر فقدان البيانات؟','اختر استراتيجية النسخ الاحتياطي.',['نسخة واحدة على نفس الجهاز','لا أعمل نسخاً','نسخ منتظمة واختبار الاستعادة'],2],
+['الهندسة الاجتماعية',40,'شخص يدعي أنه من الدعم الفني ويطلب رمز التحقق. ماذا تفعل؟','اكتشف محاولة الهندسة الاجتماعية.',['أعطيه الرمز','أرفض وأتواصل مع الدعم من قناة رسمية','أرسل صورة الشاشة'],1],
+['تحديثات النظام',30,'ظهر تحديث أمني رسمي للنظام. ما التصرف المناسب؟','التحديثات تسد ثغرات معروفة.',['أثبت التحديث وفق سياسة المؤسسة','أعطل التحديثات دائماً','أحمل تحديثاً مجهولاً'],0],
+['التحكم في الوصول',35,'موظف يحتاج قراءة تقرير فقط. ما الصلاحية المناسبة؟','طبق مبدأ أقل امتياز.',['صلاحية المدير','قراءة فقط','حذف وتعديل'],1],
+['التصفح الآمن',30,'المتصفح يحذرك من شهادة موقع غير موثوقة. ماذا تفعل؟','تجنب تعريض بياناتك للخطر.',['أتجاوز التحذير','أدخل بياناتي','أتوقف وأتحقق من الموقع'],2],
+['تصنيف البيانات',35,'وجدت ملفاً يحتوي بيانات سرية. أين تحفظه؟','اختر موقع التخزين.',['منصة معتمدة ومقيدة الوصول','مجموعة عامة','رابط مفتوح'],0],
+['التوعية بالبرمجيات الضارة',40,'برنامج الحماية اكتشف ملفاً مشبوهاً. ماذا تفعل؟','حافظ على سلامة الجهاز.',['أعطل الحماية','أتبع تعليمات العزل والفحص وأبلغ المسؤول','أعيد تسمية الملف'],1],
+['التدقيق الأمني',50,'تراجع نظاماً لديك تصريح بفحصه. ما أفضل بداية؟','ابدأ بمراجعة دفاعية منظمة.',['أغير الإعدادات عشوائياً','أوثق النطاق وأراجع الإعدادات والسجلات','أفحص أجهزة خارج النطاق'],1]
+];
+let played=new Set(),queue=[],index=0,selected=-1,seconds=0,clock=null,won=0,ended=false,round=0;
+function screen(id){['intro','play','win','lose'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){clearInterval(clock);round++;queue=round===1?shuffle(missions.map((_,i)=>i)):shuffle(missions.map((_,i)=>i).filter(i=>!played.has(i))).slice(0,3);index=0;won=0;screen('play');load()}
+function load(){
+ if(index>=queue.length){clearInterval(clock);screen('win');$('winText').textContent='لقد اجتزت جميع مهام هذه الجولة بنجاح.';$('winReport').textContent='المهام المكتملة: '+won+' / '+queue.length+' | الحالة: نجاح';$('nextRound').textContent=played.size===15?'اكتملت كل المهام':'الجولة التالية ▶';$('nextRound').disabled=played.size===15;return}
+ const m=missions[queue[index]];selected=-1;ended=false;seconds=m[1];
+ $('number').textContent='المهمة '+(played.size+1)+' / 15';$('category').textContent=m[0];$('question').textContent=m[2];$('description').textContent=m[3];$('progress').style.width=(played.size/15*100)+'%';$('hint').textContent='اختر إجابة';$('next').disabled=true;$('answers').innerHTML='';
+ m[4].forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{if(ended)return;selected=i;[...$('answers').children].forEach((x,j)=>x.classList.toggle('selected',i===j));$('hint').textContent='تم اختيار الإجابة';$('next').disabled=false};$('answers').appendChild(b)});
+ tick();clearInterval(clock);clock=setInterval(()=>{seconds--;tick();if(seconds<=0)fail('انتهى الوقت المحدد للمهمة!')},1000);
+}
+function tick(){$('timer').textContent='00:'+String(Math.max(0,seconds)).padStart(2,'0');$('timer').style.color=seconds<=10?'#ff7777':'#facc15'}
+function fail(msg){if(ended)return;ended=true;clearInterval(clock);screen('lose');$('reason').textContent=msg;$('remaining').textContent='المهام التي لم تلعبها: '+(15-played.size);$('retry').disabled=played.size>=15;if(played.size>=15)$('retry').textContent='لا توجد مهام متبقية'}
+$('openApp').onclick=()=>{$('desktop').classList.add('hidden');$('platform').classList.remove('hidden');screen('intro')};
+$('begin').onclick=start;
+$('next').onclick=()=>{if(ended||selected<0)return;const id=queue[index];if(selected!==missions[id][5]){fail('إجابة غير صحيحة! انتهت الجولة.');return}ended=true;clearInterval(clock);played.add(id);won++;index++;load()};
+$('retry').onclick=()=>{if(played.size<15)start()};
+$('nextRound').onclick=()=>{if(played.size<15)start()};
+$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+})();
+</script>
+</body>
+</html>
