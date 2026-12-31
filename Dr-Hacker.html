@@ -2,134 +2,130 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#06100d">
-<title>Dr.Hacker | Cyber Mission Simulator</title>
+<title>Dr.Hacker | Devil Mode</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{color-scheme:dark;--green:#39ee9d;--panel:#0b1918;--line:#1c5540}
-*{box-sizing:border-box}
-body{margin:0;background:#050b0b;color:#d8f7e8;font-family:system-ui,Tahoma,Arial,sans-serif}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:850px;margin:auto;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#123b2b,#050b0b 75%);padding:18px}
-.top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 2px;color:#8dffc3;font-size:13px}
-.brand{text-align:center;margin:55px 0 35px}
-.brand h1{font-size:clamp(34px,8vw,58px);letter-spacing:2px;margin:0;color:var(--green);text-shadow:0 0 18px #2bff9a66}
-.sub{color:#77958a;font-size:12px;letter-spacing:2px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin:16px 0}
-.btn{background:#0d3024;border:1px solid #28bd7d;color:#8dffc3;padding:13px 17px;border-radius:8px;font-weight:700;width:100%}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.app{width:110px;height:110px;margin:auto;border:1px solid var(--green);background:#081d15;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#baffd9;box-shadow:0 0 25px #20c97b55}
-.app span{font-size:38px}
-.center{text-align:center}
-.muted{color:#77958a}
-.small{font-size:12px;line-height:1.9}
-.hidden{display:none!important}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.bar{height:7px;background:#19372b;border-radius:9px;overflow:hidden;margin:12px 0 20px}
-.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
-.choice{display:block;width:100%;text-align:right;padding:14px;margin:8px 0;border:1px solid #24513e;background:#10221d;color:#d8f7e8;border-radius:8px}
-.choice.selected{border:2px solid var(--green);background:#17432f}
-.timer{font-weight:800;color:#facc15;direction:ltr}
-.footer{text-align:center;color:#35594a;font-size:10px;margin:32px 0 5px}
-@media(min-width:650px){.wrap{margin:20px auto;min-height:calc(100vh - 40px);border:1px solid #173b2d;border-radius:16px}.brand{margin-top:65px}}
+:root{color-scheme:dark;--g:#39ff14;--bg:#030806;--panel:#091510;--line:#17643c;--red:#ff5555;--gold:#ffd45a}
+*{box-sizing:border-box}body{margin:0;background:#020604;color:#d9ffe7;font-family:system-ui,Tahoma,Arial,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.desktop{min-height:100vh;padding:16px;background:radial-gradient(ellipse at 50% 42%,#073b20 0,#03140b 42%,#010302 82%);position:relative;overflow:hidden}
+.desktop:before{content:"";position:absolute;inset:0;opacity:.2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 28px,#0bff4a 29px,transparent 30px),repeating-linear-gradient(90deg,transparent 0 48px,#0bff4a 49px,transparent 50px);mask-image:linear-gradient(to bottom,black,transparent)}
+.deskbar{position:relative;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #16783b;padding:10px;color:#9dffb5;font-size:12px}
+.deskcenter{position:relative;min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.walltitle{font-size:clamp(30px,8vw,58px);font-weight:900;letter-spacing:3px;color:#46ff27;text-shadow:0 0 22px #22ff33}
+.desktopIcon{border:1px solid #36ff50;border-radius:18px;background:#06170c;padding:12px 16px;color:#eaffee;box-shadow:0 0 30px #1dff3d55;width:150px}
+.desktopIcon img{width:86px;height:86px;object-fit:cover;border-radius:17px;display:block;margin:auto auto 8px}
+.desktopIcon b{display:block}
+.wrap{max-width:900px;margin:auto;padding:16px;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#103421,#050b08 65%)}
+.top{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;color:#a5ffc1;font-size:12px}
+h1,h2,h3{color:var(--g)}.brand{text-align:center;padding:20px 0}.brand h1{font-size:34px;margin:0;text-shadow:0 0 18px #32ff3d66}
+.panel{background:#091710;border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0}
+.btn{background:#0c351d;border:1px solid #31d84b;color:#d8ffe0;border-radius:9px;padding:13px 16px;font-weight:800}
+.btn:disabled{opacity:.35;cursor:not-allowed}.full{width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:#8bac97}.small{font-size:13px;line-height:1.8}
+.tag{border:1px solid #2b8743;color:#9affad;border-radius:30px;padding:4px 9px;font-size:11px}
+.timer{font-weight:900;color:var(--gold);direction:ltr}.bar{height:8px;background:#183523;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#1c9d39,#65ff27);width:0}
+textarea{width:100%;min-height:230px;background:#020805;color:#baffc8;border:1px solid #278343;border-radius:9px;padding:13px;direction:ltr;text-align:left;font:13px/1.6 ui-monospace,Consolas,monospace;resize:vertical;tab-size:2}
+.console{background:#010402;border:1px solid #1d4b2b;border-radius:8px;padding:10px;min-height:55px;color:#9affad;direction:ltr;text-align:left;white-space:pre-wrap;font:12px/1.6 monospace}
+.note{border-right:3px solid var(--gold);padding:8px 11px;background:#211b08;color:#ffe7a3}
+.danger{color:#ff8585}.success{color:#8dff9f}.missionTitle{font-size:19px;line-height:1.7}
+.footer{text-align:center;color:#54745e;font-size:10px;padding:25px}
+@media(min-width:700px){.wrap{border-inline:1px solid #173d27}.editorGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="top"><span>◈ NEXUS LINUX SIM</span><span>Dr.Hacker</span><span id="clock">--:--</span></header>
-
-  <section id="desktop">
-    <div class="brand"><h1>Dr.Hacker</h1><div class="sub">ADVANCED CYBER DESKTOP</div></div>
-    <div class="center">
-      <button class="app" id="openApp" aria-label="فتح تطبيق RAT"><span>⌘</span><b>RAT</b></button>
-      <p style="color:#8dffc3;margin-top:25px">رسالة النظام: اضغط على RAT للبدء</p>
-      <p class="muted small">بيئة محاكاة تعليمية آمنة</p>
-    </div>
-  </section>
-
-  <section id="platform" class="hidden">
-    <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:12px">
-      <div><strong style="font-size:25px;color:var(--green)">Dr.Hacker</strong><div class="muted small">CYBER MISSION PLATFORM</div></div>
-      <span class="small" style="border:1px solid var(--line);padding:6px;border-radius:6px">SIMULATION</span>
-    </div>
-
-    <section id="intro">
-      <div class="center" style="padding-top:35px"><div style="font-size:55px">⌬</div><h2>مرحباً بك أيها الهاكر</h2><p class="muted small">15 مهمة في الأمن السيبراني</p></div>
-      <div class="panel">
-        <b>قواعد المهام</b>
-        <p class="small">أمامك 15 مهمة تعليمية. لكل مهمة وقت محدد. اختر الإجابة الصحيحة واضغط «التالي». الإجابة الخاطئة أو انتهاء الوقت يعني خسارة الجولة. بعد الخسارة تحصل على 3 مهام جديدة لم تلعبها من قبل.</p>
-        <p class="small muted">كل التحديات تدور حول الحماية والتحليل الأمني داخل محاكاة، ولا تنفذ أي اختراق حقيقي.</p>
-      </div>
-      <button class="btn" id="begin">ابدأ المهام ▶</button>
-    </section>
-
-    <section id="play" class="hidden">
-      <div class="row small"><span id="number">المهمة 1 / 15</span><span class="timer" id="timer">00:30</span></div>
-      <div class="bar"><span id="progress"></span></div>
-      <div class="panel">
-        <div id="category" class="small" style="color:var(--green);margin-bottom:10px"></div>
-        <h3 id="question" style="line-height:1.8;margin:0"></h3>
-        <p id="description" class="small muted"></p>
-      </div>
-      <div id="answers"></div>
-      <div class="row" style="margin-top:17px"><span id="hint" class="muted small">اختر إجابة</span><button class="btn" id="next" style="width:auto" disabled>التالي ←</button></div>
-    </section>
-
-    <section id="win" class="hidden center" style="padding-top:40px">
-      <div style="font-size:55px">🏆</div><h2 style="color:var(--green)">اكتملت المهام!</h2>
-      <p id="winText" class="small"></p><div class="panel" id="winReport"></div>
-      <button class="btn" id="nextRound">الجولة التالية ▶</button>
-    </section>
-
-    <section id="lose" class="hidden center" style="padding-top:35px">
-      <div style="font-size:55px;color:#ff7777">✕</div><h2 style="color:#ff7777">انتهت الجولة</h2>
-      <p id="reason" class="small"></p>
-      <div class="panel" style="text-align:right"><b style="color:#facc15">نظام المهام الجديدة</b><p class="small">سيتم تجهيز ثلاث مهام جديدة من المهام التي لم تلعبها بعد.</p><p id="remaining" class="muted small"></p></div>
-      <button class="btn" id="retry">تحميل 3 مهام جديدة ↻</button>
-    </section>
-  </section>
-  <div class="footer">Dr.Hacker © CYBER LAB • EDUCATIONAL SIMULATOR</div>
+<section id="desktop" class="desktop">
+ <header class="deskbar"><span>◈ KALI-INSPIRED DESKTOP</span><span>DR.HACKER LAB</span><span id="deskClock">--:--</span></header>
+ <div class="deskcenter">
+  <div class="walltitle">KALI // LAB</div>
+  <p class="muted">SECURITY TRAINING WORKSTATION</p>
+  <button id="openApp" class="desktopIcon">
+   <img src="icon.png" alt="Dr.Hacker icon" onerror="this.style.display='none'">
+   <b>Dr.Hacker</b><small>Open simulator</small>
+  </button>
+  <p class="small muted">بيئة تدريب محلية آمنة — لا تتصل بأي موقع حقيقي</p>
+ </div>
+</section>
+<main id="app" class="wrap hidden">
+ <header class="top"><span>◈ NEXUS LINUX SIM</span><span>Dr.Hacker / DEVIL MODE</span><span id="clock">--:--</span></header>
+ <div class="brand"><h1>Dr.Hacker</h1><div class="muted small">ADVANCED CODE & DEFENSE SIMULATOR</div></div>
+ <section id="intro">
+  <div class="panel center">
+   <div style="font-size:42px">☠</div><h2>وضع الصعوبة الشيطانية</h2>
+   <p>15 مهمة عملية في كتابة الكود وتصحيحه وتأمين تطبيق تجريبي محلي.</p>
+   <p class="note small">تنبيه: كل المهام داخل مختبر وهمي. لن يتم استهداف مواقع أو أنظمة حقيقية.</p>
+   <button id="begin" class="btn full">ابدأ التحدي ▶</button>
+  </div>
+ </section>
+ <section id="play" class="hidden">
+  <div class="row small"><span id="number">المهمة 1 / 15</span><span class="tag" id="kind">CODE FIX</span><span class="timer" id="timer">00:00</span></div>
+  <div class="bar"><span id="progress"></span></div>
+  <div class="panel">
+   <div class="muted small" id="category"></div>
+   <h2 class="missionTitle" id="title"></h2>
+   <p class="small" id="description"></p>
+   <p class="small note" id="objective"></p>
+  </div>
+  <div class="editorGrid">
+   <div><div class="row small"><b>محرر الكود</b><span class="muted">اكتب الحل بنفسك</span></div><textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+   <div><div class="row small"><b>مختبر الاختبار</b><span class="muted">محاكاة محلية</span></div><div class="console" id="console">[LAB] Waiting for your code...</div>
+    <div class="panel small"><b>قواعد الجولة</b><ul><li>اضغط «اختبر الحل» أولاً.</li><li>الحل غير الصحيح ينهي الجولة.</li><li>انتهاء الوقت ينهي الجولة.</li><li>ضغط «التالي» قبل اجتياز الاختبار = خسارة.</li></ul></div>
+   </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button id="test" class="btn">اختبر الحل ⚙</button><button id="next" class="btn" disabled>التالي ←</button></div>
+ </section>
+ <section id="win" class="hidden panel center"><h2>🏆 اكتمل المختبر!</h2><p id="winText"></p><button id="restart" class="btn full">إعادة اللعب</button></section>
+ <section id="lose" class="hidden panel center"><h2 class="danger">انتهت الجولة ✕</h2><p id="reason"></p><p class="muted small" id="remaining"></p><button id="retry" class="btn full">تحميل 3 مهام بديلة</button></section>
+ <div class="footer">Dr.Hacker © CYBER LAB • SAFE LOCAL SIMULATION</div>
 </main>
-
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const missions=[
-['اكتشاف التصيد',35,'وصلتك رسالة تطلب كلمة المرور عبر رابط عاجل. ماذا تفعل؟','حلل الرسالة قبل اتخاذ الإجراء.',['أضغط على الرابط فوراً','أتحقق من عنوان المرسل وأبلغ عن الرسالة','أرسل كلمة المرور'],1],
-['أمان كلمات المرور',30,'وجدت حساباً يستخدم كلمة مرور ضعيفة. ما الأفضل؟','اختر إجراء الحماية.',['استخدام كلمة مرور قوية وفريدة وتفعيل المصادقة الثنائية','مشاركة كلمة المرور','ترك الحساب كما هو'],0],
-['أمان الشبكات',40,'أنت تستخدم شبكة Wi-Fi عامة غير محمية. كيف تحمي بياناتك؟','اختر التصرف الأكثر أماناً.',['تعطيل جدار الحماية','تجنب البيانات الحساسة واستخدام اتصال موثوق','مشاركة الملفات للجميع'],1],
-['تحليل السجلات',45,'سجل النظام يعرض محاولات دخول فاشلة متكررة. ماذا تفعل؟','حلل نشاط النظام.',['أتجاهل السجل','أحذف السجل','أوثق المحاولات وأبلغ مسؤول الأمن'],2],
-['سلامة الملفات',35,'وصلك ملف مجهول المصدر. كيف تتحقق من سلامته؟','لا تشغل ملفات مجهولة.',['أفحصه بأداة حماية دون تشغيله','أشغله فوراً','أرسله للآخرين'],0],
-['الخصوصية',30,'تطبيق يطلب صلاحيات لا يحتاجها. ماذا تختار؟','راجع مبدأ أقل الصلاحيات.',['أوافق على كل شيء','أمنح أقل صلاحيات ضرورية','أعطيه صلاحيات المدير'],1],
-['الاستجابة للحوادث',45,'ظهر تنبيه أمني على جهاز المؤسسة. ما أول تصرف؟','تعامل مع الحادث وفق السياسة.',['أخفي التنبيه','أعزل الجهاز وفق السياسة وأبلغ الفريق','أحذف ملفات النظام'],1],
-['النسخ الاحتياطي',30,'ما أفضل طريقة لتقليل خطر فقدان البيانات؟','اختر استراتيجية النسخ الاحتياطي.',['نسخة واحدة على نفس الجهاز','لا أعمل نسخاً','نسخ منتظمة واختبار الاستعادة'],2],
-['الهندسة الاجتماعية',40,'شخص يدعي أنه من الدعم الفني ويطلب رمز التحقق. ماذا تفعل؟','اكتشف محاولة الهندسة الاجتماعية.',['أعطيه الرمز','أرفض وأتواصل مع الدعم من قناة رسمية','أرسل صورة الشاشة'],1],
-['تحديثات النظام',30,'ظهر تحديث أمني رسمي للنظام. ما التصرف المناسب؟','التحديثات تسد ثغرات معروفة.',['أثبت التحديث وفق سياسة المؤسسة','أعطل التحديثات دائماً','أحمل تحديثاً مجهولاً'],0],
-['التحكم في الوصول',35,'موظف يحتاج قراءة تقرير فقط. ما الصلاحية المناسبة؟','طبق مبدأ أقل امتياز.',['صلاحية المدير','قراءة فقط','حذف وتعديل'],1],
-['التصفح الآمن',30,'المتصفح يحذرك من شهادة موقع غير موثوقة. ماذا تفعل؟','تجنب تعريض بياناتك للخطر.',['أتجاوز التحذير','أدخل بياناتي','أتوقف وأتحقق من الموقع'],2],
-['تصنيف البيانات',35,'وجدت ملفاً يحتوي بيانات سرية. أين تحفظه؟','اختر موقع التخزين.',['منصة معتمدة ومقيدة الوصول','مجموعة عامة','رابط مفتوح'],0],
-['التوعية بالبرمجيات الضارة',40,'برنامج الحماية اكتشف ملفاً مشبوهاً. ماذا تفعل؟','حافظ على سلامة الجهاز.',['أعطل الحماية','أتبع تعليمات العزل والفحص وأبلغ المسؤول','أعيد تسمية الملف'],1],
-['التدقيق الأمني',50,'تراجع نظاماً لديك تصريح بفحصه. ما أفضل بداية؟','ابدأ بمراجعة دفاعية منظمة.',['أغير الإعدادات عشوائياً','أوثق النطاق وأراجع الإعدادات والسجلات','أفحص أجهزة خارج النطاق'],1]
+const tasks=[
+{title:"إصلاح تعريف متغير",kind:"DEBUG",time:55,desc:"الكود التالي يفشل لأن المتغير غير معرّف بشكل صحيح.",objective:"أصلح السطر بحيث يتم تعريف المتغير باسم score وقيمته 100 باستخدام const.",starter:"// Fix this code\nscore = ;\nconsole.log(score);",checks:[c=>/const\s+score\s*=\s*100\s*;?/.test(c)]},
+{title:"تصحيح مقارنة صارمة",kind:"DEBUG",time:60,desc:"شرط التحقق يستخدم مقارنة غير مناسبة.",objective:"اجعل المقارنة بين role و النص admin مقارنة صارمة باستخدام ===.",starter:"const role = 'admin';\nif (role == 'admin') {\n  console.log('Access granted');\n}",checks:[c=>/role\s*===\s*['"]admin['"]/.test(c)]},
+{title:"اكتب دالة تحقق",kind:"WRITE CODE",time:75,desc:"اكتب دالة تتحقق من أن الرقم موجب.",objective:"أنشئ function باسم isPositive تستقبل n وتعيد true عندما n أكبر من صفر، وإلا false.",starter:"// Write isPositive(n) here\n",checks:[c=>/function\s+isPositive\s*\(\s*n\s*\)/.test(c),c=>/return\s+n\s*>\s*0/.test(c)]},
+{title:"إصلاح عرض نص آمن",kind:"SECURE CODING",time:80,desc:"استخدام innerHTML لعرض مدخل المستخدم يسبب خطراً في تطبيقات الويب.",objective:"استبدل innerHTML باستخدام textContent لعرض userName داخل العنصر output.",starter:"const userName = 'Guest';\ndocument.getElementById('output').innerHTML = userName;",checks:[c=>/getElementById\s*\(\s*['"]output['"]\s*\)\s*\.textContent\s*=\s*userName/.test(c),c=>!/\.innerHTML\s*=/.test(c)]},
+{title:"الاختبار العملي الأول: نموذج تحقق",kind:"PRACTICAL CHECKPOINT 1",time:180,desc:"ابنِ وحدة تحقق صغيرة كما لو كنت تصلح جزءاً من تطبيق حقيقي داخل المختبر.",objective:"يجب أن تحتوي إجابتك على دالة validateInput(value)، وترفض القيمة الفارغة باستخدام trim()، وتعيد true للقيمة المقبولة و false للمرفوضة. أضف اختبارين على الأقل باستدعاء الدالة.",starter:"// Build the validation function\n\n// Add at least two test calls\n",checks:[c=>/function\s+validateInput\s*\(\s*value\s*\)/.test(c),c=>/\.trim\s*\(\s*\)/.test(c),c=>/return\s+false/.test(c),c=>/return\s+true/.test(c),c=>(c.match(/validateInput\s*\(/g)||[]).length>=3]},
+{title:"إضافة حقل HTML مطلوب",kind:"HTML",time:65,desc:"نموذج التسجيل يحتاج إلى حقل بريد إلكتروني يتحقق منه المتصفح.",objective:"اكتب عنصر input من النوع email مع name=\"email\" و required.",starter:"<!-- Add the secure email field -->\n",checks:[c=>/<input\b/i.test(c),c=>/type\s*=\s*["']email["']/i.test(c),c=>/name\s*=\s*["']email["']/i.test(c),c=>/\brequired\b/i.test(c)]},
+{title:"كتابة دالة تنقية بسيطة",kind:"WRITE CODE",time:90,desc:"اكتب دالة تزيل المسافات الزائدة من بداية ونهاية الاسم.",objective:"أنشئ function cleanName(name) تعيد name.trim().",starter:"// Write cleanName(name)\n",checks:[c=>/function\s+cleanName\s*\(\s*name\s*\)/.test(c),c=>/return\s+name\.trim\s*\(\s*\)/.test(c)]},
+{title:"إصلاح تصميم متجاوب",kind:"CSS",time:75,desc:"بطاقة الموقع تخرج عن عرض شاشة الهاتف.",objective:"اكتب قاعدة CSS لـ .card تجعل width:100% و max-width:420px و box-sizing:border-box.",starter:"/* Fix the mobile card */\n",checks:[c=>/\.card\s*\{/.test(c),c=>/width\s*:\s*100%/.test(c),c=>/max-width\s*:\s*420px/.test(c),c=>/box-sizing\s*:\s*border-box/.test(c)]},
+{title:"منع استخدام eval",kind:"SECURE CODING",time:90,desc:"المقتطف يستخدم eval لتنفيذ نص قادم من المستخدم. أعد كتابة الحل دون eval.",objective:"احذف eval تماماً، واستخدم JSON.parse(input) داخل try/catch مع catch لمعالجة الخطأ.",starter:"const input = '{\"level\":2}';\nconst data = eval('(' + input + ')');\nconsole.log(data.level);",checks:[c=>!/eval\s*\(/.test(c),c=>/JSON\.parse\s*\(\s*input\s*\)/.test(c),c=>/try\s*\{/.test(c),c=>/catch\s*\(/.test(c)]},
+{title:"الاختبار العملي الثاني: بوابة دخول تجريبية",kind:"PRACTICAL CHECKPOINT 2",time:210,desc:"أنشئ منطق تحقق لبوابة دخول وهمية. لا توجد حسابات أو خوادم حقيقية.",objective:"اكتب دالة authorize(user) تتحقق من وجود user، ثم تتحقق أن user.active === true، وتعيد true فقط عند تحقق الشرطين. أضف 3 اختبارات باستدعاء الدالة.",starter:"// Implement authorize(user)\n\n// Add 3 test calls with different objects\n",checks:[c=>/function\s+authorize\s*\(\s*user\s*\)/.test(c),c=>/if\s*\(\s*!user\s*\)/.test(c),c=>/user\.active\s*===\s*true/.test(c),c=>/return\s+false/.test(c),c=>/return\s+true/.test(c),c=>(c.match(/authorize\s*\(/g)||[]).length>=4]},
+{title:"قائمة سماح للمدخلات",kind:"SECURE CODING",time:90,desc:"لا تقبل إلا حالة واحدة من قائمة قيم مسموحة.",objective:"أنشئ const allowed = ['open','closed']; ثم دالة isAllowed(value) تستخدم allowed.includes(value).",starter:"// Define allow-list and validator\n",checks:[c=>/const\s+allowed\s*=\s*\[\s*['"]open['"]\s*,\s*['"]closed['"]\s*\]/.test(c),c=>/function\s+isAllowed\s*\(\s*value\s*\)/.test(c),c=>/allowed\.includes\s*\(\s*value\s*\)/.test(c)]},
+{title:"إصلاح صلاحية قراءة",kind:"DEBUG",time:85,desc:"المستخدم العادي يجب أن يحصل على قراءة فقط، ولا يحصل على صلاحيات الإدارة.",objective:"اكتب دالة canEdit(user) تعيد true فقط إذا كان user.role === 'editor'، وفي غير ذلك false.",starter:"// Implement canEdit(user)\n",checks:[c=>/function\s+canEdit\s*\(\s*user\s*\)/.test(c),c=>/user\.role\s*===\s*['"]editor['"]/.test(c),c=>/return\s+false/.test(c),c=>/return\s+true/.test(c)]},
+{title:"حماية مخرجات صفحة",kind:"SECURE CODING",time:100,desc:"أصلح طريقة عرض عنوان قادم من نموذج المستخدم داخل الصفحة.",objective:"استخدم createElement لإنشاء عنصر p، ثم textContent لتعيين title، ثم appendChild لإضافته إلى container.",starter:"const title = 'My page';\nconst container = document.getElementById('container');\n// Create and append a safe paragraph\n",checks:[c=>/createElement\s*\(\s*['"]p['"]\s*\)/.test(c),c=>/\.textContent\s*=\s*title/.test(c),c=>/appendChild\s*\(/.test(c),c=>!/innerHTML/.test(c)]},
+{title:"إعداد سياسة موارد",kind:"DEFENSIVE CONFIG",time:95,desc:"أضف سياسة محتوى أساسية في صفحة HTML تجريبية.",objective:"اكتب meta CSP تسمح بالموارد من self فقط، باستخدام default-src 'self'.",starter:"<!-- Add Content-Security-Policy meta tag -->\n",checks:[c=>/<meta\b/i.test(c),c=>/http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(c),c=>/content\s*=\s*["']default-src\s+['"]self['"]/i.test(c)]},
+{title:"الاختبار النهائي: تدقيق موقع كامل",kind:"FINAL PRACTICAL EXAM",time:300,desc:"أمامك تطبيق موقع تجريبي مصغر به أربع مشكلات دفاعية. اكتب طبقة الإصلاحات داخل المختبر؛ لا يوجد اتصال بموقع خارجي.",objective:"يجب أن تكتب: 1) دالة renderName تستخدم textContent ولا تستخدم innerHTML. 2) دالة isAdmin(user) تتحقق من user.role === 'admin'. 3) دالة validEmail(email) تتحقق من وجود @ و . بعد @ باستخدام includes/indexOf. 4) دالة safePath(path) لا تقبل إلا المسارات الموجودة في allowPaths باستخدام includes. أضف استدعاء اختبار لكل دالة.",starter:"const allowPaths = ['/home', '/profile'];\n\n// 1) renderName(name, element)\n\n// 2) isAdmin(user)\n\n// 3) validEmail(email)\n\n// 4) safePath(path)\n\n// Add tests for all four functions\n",checks:[c=>/function\s+renderName\s*\(\s*name\s*,\s*element\s*\)/.test(c),c=>/\.textContent\s*=\s*name/.test(c),c=>!/\.innerHTML\s*=/.test(c),c=>/function\s+isAdmin\s*\(\s*user\s*\)/.test(c),c=>/user\.role\s*===\s*['"]admin['"]/.test(c),c=>/function\s+validEmail\s*\(\s*email\s*\)/.test(c),c=>/email\.includes\s*\(\s*['"]@['"]\s*\)/.test(c),c=>/email\.indexOf\s*\(\s*['"]\.['"]\s*\)\s*>\s*email\.indexOf\s*\(\s*['"]@['"]\s*\)/.test(c),c=>/function\s+safePath\s*\(\s*path\s*\)/.test(c),c=>/allowPaths\.includes\s*\(\s*path\s*\)/.test(c),c=>(c.match(/renderName\s*\(/g)||[]).length>=2&&(c.match(/isAdmin\s*\(/g)||[]).length>=2&&(c.match(/validEmail\s*\(/g)||[]).length>=2&&(c.match(/safePath\s*\(/g)||[]).length>=2]}
 ];
-let played=new Set(),queue=[],index=0,selected=-1,seconds=0,clock=null,won=0,ended=false,round=0;
-function screen(id){['intro','play','win','lose'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(){clearInterval(clock);round++;queue=round===1?shuffle(missions.map((_,i)=>i)):shuffle(missions.map((_,i)=>i).filter(i=>!played.has(i))).slice(0,3);index=0;won=0;screen('play');load()}
+let queue=[],idx=0,played=new Set(),timer=null,left=0,passed=false,failed=false,round=0;
+const show=id=>['intro','play','win','lose'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+function start(ids){clearInterval(timer);queue=ids;idx=0;round++;show('play');load();}
 function load(){
- if(index>=queue.length){clearInterval(clock);screen('win');$('winText').textContent='لقد اجتزت جميع مهام هذه الجولة بنجاح.';$('winReport').textContent='المهام المكتملة: '+won+' / '+queue.length+' | الحالة: نجاح';$('nextRound').textContent=played.size===15?'اكتملت كل المهام':'الجولة التالية ▶';$('nextRound').disabled=played.size===15;return}
- const m=missions[queue[index]];selected=-1;ended=false;seconds=m[1];
- $('number').textContent='المهمة '+(played.size+1)+' / 15';$('category').textContent=m[0];$('question').textContent=m[2];$('description').textContent=m[3];$('progress').style.width=(played.size/15*100)+'%';$('hint').textContent='اختر إجابة';$('next').disabled=true;$('answers').innerHTML='';
- m[4].forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{if(ended)return;selected=i;[...$('answers').children].forEach((x,j)=>x.classList.toggle('selected',i===j));$('hint').textContent='تم اختيار الإجابة';$('next').disabled=false};$('answers').appendChild(b)});
- tick();clearInterval(clock);clock=setInterval(()=>{seconds--;tick();if(seconds<=0)fail('انتهى الوقت المحدد للمهمة!')},1000);
+ if(idx>=queue.length){clearInterval(timer);show('win');$('winText').textContent='أنهيت '+queue.length+' مهام في هذه الجولة. إجمالي المهام التي اجتزتها: '+played.size+' من 15.';return;}
+ const t=tasks[queue[idx]];passed=false;failed=false;left=t.time;
+ $('number').textContent='المهمة '+(queue[idx]+1)+' / 15';$('kind').textContent=t.kind;$('category').textContent='MISSION '+String(queue[idx]+1).padStart(2,'0')+' // '+t.kind;
+ $('title').textContent=t.title;$('description').textContent=t.desc;$('objective').textContent=t.objective;$('editor').value=t.starter;
+ $('console').textContent='[LAB] Ready. اكتب الحل ثم اختبره.';$('next').disabled=false;$('progress').style.width=(played.size/15*100)+'%';tick();
+ clearInterval(timer);timer=setInterval(()=>{left--;tick();if(left<=0)lose('انتهى الوقت! انتهت الجولة.');},1000);
 }
-function tick(){$('timer').textContent='00:'+String(Math.max(0,seconds)).padStart(2,'0');$('timer').style.color=seconds<=10?'#ff7777':'#facc15'}
-function fail(msg){if(ended)return;ended=true;clearInterval(clock);screen('lose');$('reason').textContent=msg;$('remaining').textContent='المهام التي لم تلعبها: '+(15-played.size);$('retry').disabled=played.size>=15;if(played.size>=15)$('retry').textContent='لا توجد مهام متبقية'}
-$('openApp').onclick=()=>{$('desktop').classList.add('hidden');$('platform').classList.remove('hidden');screen('intro')};
-$('begin').onclick=start;
-$('next').onclick=()=>{if(ended||selected<0)return;const id=queue[index];if(selected!==missions[id][5]){fail('إجابة غير صحيحة! انتهت الجولة.');return}ended=true;clearInterval(clock);played.add(id);won++;index++;load()};
-$('retry').onclick=()=>{if(played.size<15)start()};
-$('nextRound').onclick=()=>{if(played.size<15)start()};
-$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function tick(){$('timer').textContent='00:'+String(Math.max(0,left)).padStart(2,'0');$('timer').style.color=left<=15?'#ff5555':'#ffd45a'}
+function lose(msg){if(failed)return;failed=true;passed=false;clearInterval(timer);show('lose');$('reason').textContent=msg;const failedId=queue[idx];const remaining=tasks.map((_,i)=>i).filter(i=>!played.has(i)&&i!==failedId);$('remaining').textContent='المهام المتاحة غير المجتازة: '+remaining.length+' — سيتم اختيار 3 مهام مختلفة.';$('retry').disabled=remaining.length===0;$('retry').textContent=remaining.length?'تحميل 3 مهام بديلة':'انتهت كل المهام المتاحة';}
+function test(){
+ if(failed||passed)return;const code=$('editor').value;const checks=tasks[queue[idx]].checks;const results=checks.map(fn=>{try{return fn(code)}catch(e){return false}});
+ if(results.every(Boolean)){passed=true;$('console').textContent='[PASS] All local checks passed ('+results.length+'/'+results.length+'). اضغط التالي للمتابعة.';$('console').style.color='#8dff9f';$('next').disabled=false;}
+ else{ $('console').textContent='[FAIL] فشل الاختبار '+results.filter(Boolean).length+'/'+results.length+'. انتهت الجولة.';$('console').style.color='#ff7777';lose('الحل غير صحيح أو غير مكتمل. انتهت الجولة.');}
+}
+$('openApp').onclick=()=>{alert('مرحبا في برنامج Dr.Hacker إحذر أن هذه اللعبة ليست للضعفاء و إحذر أيضا عند دخولك لأن لكل مهمة وقت مناسب لها ضيفه من عندك و فيها 15 مهمة و عندما ينتهي الوقت أو انا يفعل شئ خطأ و يضغط التالي يخسر و ترجعه اللعبة 3 مهام مختلفين عن المهام اللي لعبهم قبل كده');$('desktop').classList.add('hidden');$('app').classList.remove('hidden');};
+$('begin').onclick=()=>start(tasks.map((_,i)=>i));
+$('test').onclick=test;
+$('next').onclick=()=>{if(failed)return;if(!passed){lose('ضغطت التالي قبل اجتياز الاختبار. انتهت الجولة.');return;}clearInterval(timer);played.add(queue[idx]);idx++;load();};
+$('retry').onclick=()=>{const failedId=queue[idx];const remaining=tasks.map((_,i)=>i).filter(i=>!played.has(i)&&i!==failedId);if(remaining.length)start(remaining.slice(0,3));};
+$('restart').onclick=()=>{played.clear();start(tasks.map((_,i)=>i));};
+function clock(){const s=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('clock').textContent=s;$('deskClock').textContent=s;}clock();setInterval(clock,30000);
 })();
 </script>
 </body>
